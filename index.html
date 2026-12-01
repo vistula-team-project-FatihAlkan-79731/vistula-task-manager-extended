@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager Extended</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Task Manager Extended</h1>
+      <p class="muted">Tasks and categories stored in Supabase (PostgreSQL) and loaded through the REST API.</p>
+    </div>
+    <nav class="links">
+      <a href="info.json">info.json</a>
+    </nav>
+  </header>
+
+  <main>
+    <p id="message" class="message" role="status" hidden></p>
+
+    <div class="grid">
+      <!-- Task form: used for creating AND editing a task -->
+      <section class="card">
+        <h2 id="formTitle">New task</h2>
+        <form id="taskForm" novalidate>
+          <label for="taskTitle">Title *</label>
+          <input id="taskTitle" type="text" maxlength="120" placeholder="e.g. Read chapter 3">
+          <p id="titleError" class="field-error"></p>
+
+          <label for="taskDescription">Description (optional)</label>
+          <textarea id="taskDescription" rows="2" placeholder="Short note"></textarea>
+
+          <label for="taskCategory">Category *</label>
+          <select id="taskCategory"></select>
+          <p id="categoryError" class="field-error"></p>
+
+          <div class="row">
+            <button id="saveButton" type="submit">Add task</button>
+            <button id="cancelEditButton" type="button" class="secondary" hidden>Cancel editing</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Categories: list + create -->
+      <section class="card">
+        <h2>Categories</h2>
+        <ul id="categoryList" class="chips"></ul>
+        <form id="categoryForm" class="row" novalidate>
+          <label for="categoryName" class="sr-only">New category name</label>
+          <input id="categoryName" type="text" maxlength="40" placeholder="New category, e.g. Sport">
+          <button type="submit">Add category</button>
+        </form>
+        <p id="categoryNameError" class="field-error"></p>
+      </section>
+    </div>
+
+    <!-- Task list with filters -->
+    <section class="card">
+      <div class="list-header">
+        <h2>Tasks <span id="taskCount" class="muted"></span></h2>
+        <div class="filters">
+          <label for="filterCategory">Category</label>
+          <select id="filterCategory"></select>
+          <label for="filterStatus">Status</label>
+          <select id="filterStatus">
+            <option value="all">All</option>
+            <option value="false">Incomplete</option>
+            <option value="true">Completed</option>
+          </select>
+        </div>
+      </div>
+      <ul id="taskList" class="tasks"></ul>
+    </section>
+
+    <!-- Shows which REST API requests the page sent -->
+    <section class="card">
+      <h2>REST API requests</h2>
+      <p class="muted">The last requests this page sent to the Supabase REST API (newest first).</p>
+      <ol id="requestLog" class="log"></ol>
+    </section>
+  </main>
+
+  <footer class="muted">Fatih Alkan &middot; Student ID 79731 &middot; Team Project &ndash; IT, Vistula University</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
